@@ -24,11 +24,31 @@ public class JpaMappingsLabs1Application {
 
 			//findInstructor(appDao);
 
-			deleteInstructor(appDao);
+			//deleteInstructor(appDao);
 
+			//findInstructorDetail(appDao);
+
+			deleteInstructorDetail(appDao);
 
 		};
 
+	}
+
+	private void deleteInstructorDetail(AppDao appDao) {
+		int id1 = 3;
+		System.out.println("deleting instructorDetail by id:" + id1);
+		appDao.deleteInstructorDetailById(id1);
+		System.out.println("instructorDetail with id: " + id1 + ", is deleted.");
+	}
+
+	private void findInstructorDetail(AppDao appDao) {
+		int id1 = 3;
+		System.out.println("finding instructorDetail by id:" + id1);
+
+		InstructorDetail instructorDetail1 = appDao.findInstructorDetailById(id1);
+
+		System.out.println("instructorDetail: " + instructorDetail1);
+		System.out.println("instructorDetail associated instructor: " + instructorDetail1.getInstructor());
 	}
 
 	private void deleteInstructor(AppDao appDao) {
@@ -48,12 +68,12 @@ public class JpaMappingsLabs1Application {
 
 	private void createInstructor(AppDao appDao) {
 		//create Instructor object
-		Instructor instructor1 = new Instructor("Edward", "Teach", "teach@seha.com");
+		//	Instructor instructor1 = new Instructor("Edward", "Teach", "teach@seha.com");
+		Instructor instructor1 = new Instructor("Samuel", "Bellamy", "bellamy@seha.com");
 
 		//create InstructorDetail object
-		InstructorDetail instructorDetail1 = new InstructorDetail(
-				"https://www.Pirate-Island.com/youtube",
-				"Davy Back Fight");
+		//	InstructorDetail instructorDetail1 = new InstructorDetail("https://www.Pirate-Island.com/youtube", "Davy Back Fight");
+		InstructorDetail instructorDetail1 = new InstructorDetail("https://www.Nassau-Island.com/youtube", "sailing ");
 
 		//associate the objects
 		instructor1.setInstructorDetail(instructorDetail1);

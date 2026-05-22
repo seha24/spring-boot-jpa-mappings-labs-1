@@ -1,6 +1,7 @@
 package com.seha.jpamappings.dao;
 
 import com.seha.jpamappings.entity.Instructor;
+import com.seha.jpamappings.entity.InstructorDetail;
 import jakarta.persistence.EntityManager;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
@@ -32,9 +33,19 @@ public class AppDaoImpl implements AppDao{
     @Override
     @Transactional
     public void deleteInstructorById(int id) {
-
         Instructor tempInstructor1 = entityManager.find(Instructor.class, id);
         entityManager.remove(tempInstructor1);
+    }
 
+    @Override
+    public InstructorDetail findInstructorDetailById(int id) {
+        return entityManager.find(InstructorDetail.class, id);
+    }
+
+    @Override
+    @Transactional
+    public void deleteInstructorDetailById(int id) {
+        InstructorDetail tempInstructorDetail1 = entityManager.find(InstructorDetail.class, id);
+        entityManager.remove(tempInstructorDetail1);
     }
 }

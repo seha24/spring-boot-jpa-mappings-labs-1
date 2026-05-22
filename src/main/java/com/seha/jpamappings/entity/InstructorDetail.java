@@ -21,7 +21,7 @@ public class InstructorDetail {
     private String hobby;
 
     //to add the bidirectional relationship
-    @OneToOne(mappedBy = "instructorDetail")
+    @OneToOne(mappedBy = "instructorDetail", cascade = CascadeType.ALL)
     private Instructor instructor;
 
 
