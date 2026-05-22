@@ -28,6 +28,7 @@ public class InstructorDetail {
     public InstructorDetail() {
     }
 
+
     public int getId() {
         return id;
     }
