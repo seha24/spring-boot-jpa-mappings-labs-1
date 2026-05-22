@@ -20,10 +20,30 @@ public class JpaMappingsLabs1Application {
 
 		return runner -> {
 
-			createInstructor(appDao);
+			//createInstructor(appDao);
+
+			//findInstructor(appDao);
+
+			deleteInstructor(appDao);
+
 
 		};
 
+	}
+
+	private void deleteInstructor(AppDao appDao) {
+		int id1 = 2;
+		System.out.println("deleting instructor by id:" + id1);
+		appDao.deleteInstructorById(id1);
+		System.out.println("instructor with id: " + id1 + ", is deleted.");
+	}
+
+	private void findInstructor(AppDao appDao) {
+		int id1 = 1;
+		System.out.println("finding instructor by id:" + id1);
+		Instructor instructor1 = appDao.findInstructorById(id1);
+		System.out.println("instructor: " + instructor1);
+		System.out.println("instructor associated details: " + instructor1.getInstructorDetail());
 	}
 
 	private void createInstructor(AppDao appDao) {
