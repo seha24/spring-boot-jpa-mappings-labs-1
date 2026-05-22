@@ -35,7 +35,7 @@ public class JpaMappingsLabs1Application {
 	}
 
 	private void deleteInstructorDetail(AppDao appDao) {
-		int id1 = 3;
+		int id1 = 8;
 		System.out.println("deleting instructorDetail by id:" + id1);
 		appDao.deleteInstructorDetailById(id1);
 		System.out.println("instructorDetail with id: " + id1 + ", is deleted.");
@@ -68,12 +68,12 @@ public class JpaMappingsLabs1Application {
 
 	private void createInstructor(AppDao appDao) {
 		//create Instructor object
-		//	Instructor instructor1 = new Instructor("Edward", "Teach", "teach@seha.com");
-		Instructor instructor1 = new Instructor("Samuel", "Bellamy", "bellamy@seha.com");
+		//Instructor instructor1 = new Instructor("Edward", "Teach", "teach@seha.com");
+			Instructor instructor1 = new Instructor("Samuel", "Bellamy", "bellamy@seha.com");
 
 		//create InstructorDetail object
-		//	InstructorDetail instructorDetail1 = new InstructorDetail("https://www.Pirate-Island.com/youtube", "Davy Back Fight");
-		InstructorDetail instructorDetail1 = new InstructorDetail("https://www.Nassau-Island.com/youtube", "sailing ");
+		//InstructorDetail instructorDetail1 = new InstructorDetail("https://www.Pirate-Island.com/youtube", "Davy Back Fight");
+			InstructorDetail instructorDetail1 = new InstructorDetail("https://www.Nassau-Island.com/youtube", "sailing ");
 
 		//associate the objects
 		instructor1.setInstructorDetail(instructorDetail1);

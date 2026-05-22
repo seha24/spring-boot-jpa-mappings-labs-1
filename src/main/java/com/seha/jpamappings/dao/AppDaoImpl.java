@@ -46,6 +46,10 @@ public class AppDaoImpl implements AppDao{
     @Transactional
     public void deleteInstructorDetailById(int id) {
         InstructorDetail tempInstructorDetail1 = entityManager.find(InstructorDetail.class, id);
+
+        // --- remove the associated object reference [break the bidirectional link]
+        tempInstructorDetail1.getInstructor().setInstructorDetail(null);
+
         entityManager.remove(tempInstructorDetail1);
     }
 }
