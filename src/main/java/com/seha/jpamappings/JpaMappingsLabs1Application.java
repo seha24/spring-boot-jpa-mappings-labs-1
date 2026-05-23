@@ -39,9 +39,42 @@ public class JpaMappingsLabs1Application {
 
 			//findCourseForInstructor(appDao);
 
-			findInstructorWithCourseJoinFetch(appDao);
+			//findInstructorWithCourseJoinFetch(appDao);
+
+			//updateInstructor(appDao);
+
+			updateCourse(appDao);
 
 		};
+	}
+
+	private void updateCourse(AppDao appDao) {
+		int id1 = 10;
+
+		System.out.println("finding course by id:" + id1);
+		Course course1 = appDao.findCourseById(id1);
+
+		//update course
+		course1.setTitle("world atlas - libertalia");
+
+		appDao.update(course1);
+		System.out.println("Done!");
+
+	}
+
+	private void updateInstructor(AppDao appDao) {
+		int id1 = 1;
+
+		System.out.println("finding instructor by id:" + id1);
+		Instructor instructor1 = appDao.findInstructorById(id1);
+
+		//update instructor
+		instructor1.setFirstName("William");
+		instructor1.setLastName("Kidd");
+		instructor1.setEmail("kidd@seha.com");
+
+		appDao.update(instructor1);
+		System.out.println("Done!");
 	}
 
 	private void findInstructorWithCourseJoinFetch(AppDao appDao) {
