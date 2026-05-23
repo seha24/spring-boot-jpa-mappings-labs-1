@@ -37,8 +37,17 @@ public class AppDaoImpl implements AppDao{
     @Override
     @Transactional
     public void deleteInstructorById(int id) {
-        Instructor tempInstructor1 = entityManager.find(Instructor.class, id);
-        entityManager.remove(tempInstructor1);
+        Instructor instructor1 = entityManager.find(Instructor.class, id);
+
+        //get the list of courses
+        List<Course> courses = instructor1.getCourses();
+
+        //break association of the course with the instructor
+        for (var course : courses) {
+            course.setInstructor(null);
+        }
+
+        entityManager.remove(instructor1);
     }
 
     @Override
@@ -108,5 +117,12 @@ public class AppDaoImpl implements AppDao{
     @Override
     public Course findCourseById(int id) {
         return entityManager.find(Course.class, id);
+    }
+
+    @Override
+    @Transactional
+    public void deleteCourseById(int id) {
+        Course course1 = entityManager.find(Course.class, id);
+        entityManager.remove(course1);
     }
 }

@@ -43,9 +43,22 @@ public class JpaMappingsLabs1Application {
 
 			//updateInstructor(appDao);
 
-			updateCourse(appDao);
+			//updateCourse(appDao);
+
+			//deleteInstructor(appDao);
+
+			deleteCourse(appDao);
 
 		};
+	}
+
+	private void deleteCourse(AppDao appDao) {
+		int id1 = 10;
+		System.out.println("deleting course by id:" + id1);
+
+		appDao.deleteCourseById(id1);
+
+		System.out.println("course with id: " + id1 + ", is deleted.");
 	}
 
 	private void updateCourse(AppDao appDao) {
@@ -164,7 +177,7 @@ public class JpaMappingsLabs1Application {
 	}
 
 	private void deleteInstructor(AppDao appDao) {
-		int id1 = 2;
+		int id1 = 1;
 		System.out.println("deleting instructor by id:" + id1);
 		appDao.deleteInstructorById(id1);
 		System.out.println("instructor with id: " + id1 + ", is deleted.");
