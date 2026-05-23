@@ -37,11 +37,21 @@ public class JpaMappingsLabs1Application {
 
 			//findInstructorWithCourses(appDao);
 
-			findCourseForInstructor(appDao);
+			//findCourseForInstructor(appDao);
 
+			findInstructorWithCourseJoinFetch(appDao);
 
 		};
+	}
 
+	private void findInstructorWithCourseJoinFetch(AppDao appDao) {
+		int id1 = 1;
+		System.out.println("finding instructor by id:" + id1);
+
+		Instructor instructor1 = appDao.findInstructorByIdJoinFetch(id1);
+
+		System.out.println("instructor by id:" + id1 +": " + instructor1);
+		System.out.println("courses associated to the instructor : " + instructor1.getCourses());
 	}
 
 	private void findCourseForInstructor(AppDao appDao) {
@@ -57,7 +67,7 @@ public class JpaMappingsLabs1Application {
 		instructor1.setCourses(courses1);
 
 		System.out.println("instructor by id:" + id1 +": " + instructor1);
-		System.out.println("courses associated to this : " + instructor1.getCourses());
+		System.out.println("courses associated to the instructor : " + instructor1.getCourses());
 	}
 
 
