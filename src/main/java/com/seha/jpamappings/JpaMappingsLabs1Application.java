@@ -31,10 +31,24 @@ public class JpaMappingsLabs1Application {
 
 			//deleteInstructorDetail(appDao);
 
-			createInstructorWithCourses(appDao);
+			//createInstructorWithCourses(appDao);
+
+			findInstructorWithCourses(appDao);
 
 		};
 
+	}
+
+	private void findInstructorWithCourses(AppDao appDao) {
+		int id1 = 1;
+		System.out.println("finding instructor by id:" + id1);
+
+		Instructor instructor1 = appDao.findInstructorById(id1);
+
+		System.out.println("instructor by id:" + id1 +": " + instructor1);
+		System.out.println("courses associated to this : " + instructor1.getCourses());
+
+		System.out.println("Done!");
 	}
 
 	private void createInstructorWithCourses(AppDao appDao) {
