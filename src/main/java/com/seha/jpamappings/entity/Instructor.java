@@ -2,6 +2,9 @@ package com.seha.jpamappings.entity;
 
 import jakarta.persistence.*;
 
+import java.util.ArrayList;
+import java.util.List;
+
 @Entity
 @Table(name = "instructor")
 public class Instructor {
@@ -26,6 +29,11 @@ public class Instructor {
     @OneToOne(cascade = CascadeType.ALL)
     @JoinColumn(name = "instructor_detail_id")
     private InstructorDetail instructorDetail;
+
+    @OneToMany(mappedBy = "instructor",
+    cascade = {CascadeType.DETACH,CascadeType.MERGE,CascadeType.PERSIST,CascadeType.REFRESH})
+    private List<Course> courses;
+
 
     public Instructor() {
     }
@@ -76,6 +84,28 @@ public class Instructor {
         this.instructorDetail = instructorDetail;
     }
 
+    public List<Course> getCourses() {
+        return courses;
+    }
+
+    public void setCourses(List<Course> courses) {
+        this.courses = courses;
+    }
+
+
+    //add methods for bidirectional relationship
+    void add(Course addedCourse){
+        if (courses == null) {
+            courses = new ArrayList<>();
+        }
+
+        //bidirectional relationship
+        courses.add(addedCourse);
+        addedCourse.setInstructor(this);
+
+
+    }
+
     @Override
     public String toString() {
         return "Instructor{" +
@@ -84,6 +114,7 @@ public class Instructor {
                 ", lastName='" + lastName + '\'' +
                 ", email='" + email + '\'' +
                 ", instructorDetail=" + instructorDetail +
+                ", courses=" + courses +
                 '}';
     }
 }
