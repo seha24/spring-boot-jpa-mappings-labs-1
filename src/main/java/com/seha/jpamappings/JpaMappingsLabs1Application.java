@@ -9,6 +9,8 @@ import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
 import org.springframework.context.annotation.Bean;
 
+import java.util.List;
+
 @SpringBootApplication
 public class JpaMappingsLabs1Application {
 
@@ -33,11 +35,31 @@ public class JpaMappingsLabs1Application {
 
 			//createInstructorWithCourses(appDao);
 
-			findInstructorWithCourses(appDao);
+			//findInstructorWithCourses(appDao);
+
+			findCourseForInstructor(appDao);
+
 
 		};
 
 	}
+
+	private void findCourseForInstructor(AppDao appDao) {
+
+		int id1 = 1;
+		System.out.println("finding instructor by id:" + id1);
+
+		Instructor instructor1 = appDao.findInstructorById(id1);
+
+		//Fetch type is Lazy
+		System.out.println("finding courses for instructor by id:" + id1);
+		List<Course> courses1 = appDao.findCoursesByInstructorId(id1);
+		instructor1.setCourses(courses1);
+
+		System.out.println("instructor by id:" + id1 +": " + instructor1);
+		System.out.println("courses associated to this : " + instructor1.getCourses());
+	}
+
 
 	private void findInstructorWithCourses(AppDao appDao) {
 		int id1 = 1;
@@ -46,7 +68,7 @@ public class JpaMappingsLabs1Application {
 		Instructor instructor1 = appDao.findInstructorById(id1);
 
 		System.out.println("instructor by id:" + id1 +": " + instructor1);
-		System.out.println("courses associated to this : " + instructor1.getCourses());
+		//System.out.println("courses associated to this : " + instructor1.getCourses());
 
 		System.out.println("Done!");
 	}

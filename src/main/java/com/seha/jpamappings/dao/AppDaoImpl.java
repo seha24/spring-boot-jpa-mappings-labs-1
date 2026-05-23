@@ -1,10 +1,14 @@
 package com.seha.jpamappings.dao;
 
+import com.seha.jpamappings.entity.Course;
 import com.seha.jpamappings.entity.Instructor;
 import com.seha.jpamappings.entity.InstructorDetail;
 import jakarta.persistence.EntityManager;
+import jakarta.persistence.TypedQuery;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
+
+import java.util.List;
 
 @Repository
 public class AppDaoImpl implements AppDao{
@@ -51,5 +55,18 @@ public class AppDaoImpl implements AppDao{
         tempInstructorDetail1.getInstructor().setInstructorDetail(null);
 
         entityManager.remove(tempInstructorDetail1);
+    }
+
+    @Override
+    public List<Course> findCoursesByInstructorId(int id) {
+
+        //create query
+        TypedQuery<Course> query = entityManager.createQuery(
+                "FROM Course WHERE instructor.id = :data", Course.class);
+
+        query.setParameter("data", id);
+
+        //execution and return
+        return query.getResultList();
     }
 }
