@@ -125,4 +125,10 @@ public class AppDaoImpl implements AppDao{
         Course course1 = entityManager.find(Course.class, id);
         entityManager.remove(course1);
     }
+
+    @Override
+    @Transactional
+    public void save(Course course) {
+        entityManager.persist(course);
+    }
 }

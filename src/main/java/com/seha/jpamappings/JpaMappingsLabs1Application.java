@@ -4,6 +4,7 @@ import com.seha.jpamappings.dao.AppDao;
 import com.seha.jpamappings.entity.Course;
 import com.seha.jpamappings.entity.Instructor;
 import com.seha.jpamappings.entity.InstructorDetail;
+import com.seha.jpamappings.entity.Review;
 import org.springframework.boot.CommandLineRunner;
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
@@ -26,12 +27,27 @@ public class JpaMappingsLabs1Application {
 		//createInstructor(appDao); //findInstructor(appDao); //deleteInstructor(appDao); //findInstructorDetail(appDao); //deleteInstructorDetail(appDao); //createInstructorWithCourses(appDao);
 		// findInstructorWithCourses(appDao); //findCourseForInstructor(appDao); //findInstructorWithCourseJoinFetch(appDao); //updateInstructor(appDao); //updateCourse(appDao); //deleteInstructor(appDao); //deleteCourse(appDao);
 
-
-
-
-
+		createCourseAndReviews(appDao);
 
 		};
+	}
+
+	private void createCourseAndReviews(AppDao appDao) {
+		//create a course
+		Course course1 = new Course("Spring Ai for beginner");
+
+		//add some reviews
+		course1.addReview(new Review("The instructor has a great way of breaking down difficult concepts."));
+		course1.addReview(new Review("WOW! I wish all courses were made this way. Very engaging and fun."));
+		course1.addReview(new Review("Great course to build a strong foundation!"));
+
+		//save the course
+		System.out.println("saving the course...");
+		System.out.println(course1);
+		System.out.println(course1.getReviews());
+
+		appDao.save(course1);
+		System.out.println("Done!");
 	}
 
 	private void deleteCourse(AppDao appDao) {
