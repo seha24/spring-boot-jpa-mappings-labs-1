@@ -25,11 +25,28 @@ public class JpaMappingsLabs1Application {
 		return runner -> {
 
 		//createInstructor(appDao); //findInstructor(appDao); //deleteInstructor(appDao); //findInstructorDetail(appDao); //deleteInstructorDetail(appDao); //createInstructorWithCourses(appDao);
-		// findInstructorWithCourses(appDao); //findCourseForInstructor(appDao); //findInstructorWithCourseJoinFetch(appDao); //updateInstructor(appDao); //updateCourse(appDao); //deleteInstructor(appDao); //deleteCourse(appDao);
+		//findInstructorWithCourses(appDao); //findCourseForInstructor(appDao); //findInstructorWithCourseJoinFetch(appDao); //updateInstructor(appDao); //updateCourse(appDao); //deleteInstructor(appDao); //deleteCourse(appDao);
 
-		createCourseAndReviews(appDao);
+
+		//createCourseAndReviews(appDao);
+		retrieveCourseAndReviews(appDao);
+
+
 
 		};
+	}
+
+	private void retrieveCourseAndReviews(AppDao appDao) {
+		int id1 = 10;
+		System.out.println("retrieving course with id:" + id1);
+
+		//get course [bypass the lazy loading with JOIN FETCH]
+		Course course1 = appDao.findCourseAndReviewsByCourseId(id1);
+
+		System.out.println(course1);
+		System.out.println(course1.getReviews());
+
+		System.out.println("Done!");
 	}
 
 	private void createCourseAndReviews(AppDao appDao) {

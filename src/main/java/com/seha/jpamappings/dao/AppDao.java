@@ -28,4 +28,7 @@ public interface AppDao {
 
     void save(Course course);
 
+    Course findCourseAndReviewsByCourseId(int id);
+
+
 }
