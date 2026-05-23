@@ -23,31 +23,13 @@ public class JpaMappingsLabs1Application {
 
 		return runner -> {
 
-			//createInstructor(appDao);
+		//createInstructor(appDao); //findInstructor(appDao); //deleteInstructor(appDao); //findInstructorDetail(appDao); //deleteInstructorDetail(appDao); //createInstructorWithCourses(appDao);
+		// findInstructorWithCourses(appDao); //findCourseForInstructor(appDao); //findInstructorWithCourseJoinFetch(appDao); //updateInstructor(appDao); //updateCourse(appDao); //deleteInstructor(appDao); //deleteCourse(appDao);
 
-			//findInstructor(appDao);
 
-			//deleteInstructor(appDao);
 
-			//findInstructorDetail(appDao);
 
-			//deleteInstructorDetail(appDao);
 
-			//createInstructorWithCourses(appDao);
-
-			//findInstructorWithCourses(appDao);
-
-			//findCourseForInstructor(appDao);
-
-			//findInstructorWithCourseJoinFetch(appDao);
-
-			//updateInstructor(appDao);
-
-			//updateCourse(appDao);
-
-			//deleteInstructor(appDao);
-
-			deleteCourse(appDao);
 
 		};
 	}
