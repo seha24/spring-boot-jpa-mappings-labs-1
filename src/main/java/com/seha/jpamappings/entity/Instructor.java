@@ -94,7 +94,7 @@ public class Instructor {
 
 
     //add methods for bidirectional relationship
-    void add(Course addedCourse){
+    public void add(Course addedCourse){
         if (courses == null) {
             courses = new ArrayList<>();
         }
@@ -102,7 +102,6 @@ public class Instructor {
         //bidirectional relationship
         courses.add(addedCourse);
         addedCourse.setInstructor(this);
-
 
     }
 

@@ -1,6 +1,7 @@
 package com.seha.jpamappings;
 
 import com.seha.jpamappings.dao.AppDao;
+import com.seha.jpamappings.entity.Course;
 import com.seha.jpamappings.entity.Instructor;
 import com.seha.jpamappings.entity.InstructorDetail;
 import org.springframework.boot.CommandLineRunner;
@@ -28,11 +29,43 @@ public class JpaMappingsLabs1Application {
 
 			//findInstructorDetail(appDao);
 
-			deleteInstructorDetail(appDao);
+			//deleteInstructorDetail(appDao);
+
+			createInstructorWithCourses(appDao);
 
 		};
 
 	}
+
+	private void createInstructorWithCourses(AppDao appDao) {
+		//create Instructor object
+		Instructor instructor1 = new Instructor("Edward", "Teach", "teach@seha.com");
+		//Instructor instructor1 = new Instructor("Samuel", "Bellamy", "bellamy@seha.com");
+
+		//create InstructorDetail object
+		InstructorDetail instructorDetail1 = new InstructorDetail("https://www.Pirate-Island.com/youtube", "Davy Back Fight");
+		//InstructorDetail instructorDetail1 = new InstructorDetail("https://www.Nassau-Island.com/youtube", "sailing ");
+
+		//associate the objects
+		instructor1.setInstructorDetail(instructorDetail1);
+
+		//create some courses
+		Course course1 = new Course("privateer for dummies");
+		Course course2 = new Course("code of conduct - pocket guide");
+
+		//add courses to instructor
+		instructor1.add(course1);
+		instructor1.add(course2);
+
+		//save instructor	[courses are also saved in db, since we are using CascadeType.PERSIST]
+		System.out.println("saving instructor...:\t" + instructor1);
+		System.out.println("courses to save:\t" + instructor1.getCourses());
+		appDao.save(instructor1);
+
+		System.out.println("done!");
+	}
+
+
 
 	private void deleteInstructorDetail(AppDao appDao) {
 		int id1 = 8;
