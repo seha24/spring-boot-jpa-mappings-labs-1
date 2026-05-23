@@ -9,12 +9,15 @@ import java.util.List;
 public interface AppDao {
 
     void save(Instructor instructor);
+    void save(Course course);
+
 
     Instructor findInstructorById(int id);
     Instructor findInstructorByIdJoinFetch(int id);
     InstructorDetail findInstructorDetailById(int id);
     Course findCourseById(int id);
     List<Course> findCoursesByInstructorId(int id);
+    Course findCourseAndReviewsByCourseId(int id);
 
 
     void update(Instructor instructor);
@@ -24,11 +27,5 @@ public interface AppDao {
     void deleteInstructorDetailById(int id);
     void deleteInstructorById(int id);
     void deleteCourseById(int id);
-
-
-    void save(Course course);
-
-    Course findCourseAndReviewsByCourseId(int id);
-
 
 }

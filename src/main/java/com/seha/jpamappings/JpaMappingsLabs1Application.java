@@ -29,11 +29,20 @@ public class JpaMappingsLabs1Application {
 
 
 		//createCourseAndReviews(appDao);
-		retrieveCourseAndReviews(appDao);
 
+		//retrieveCourseAndReviews(appDao);
 
+		deleteCourseAndReviews(appDao);
 
 		};
+	}
+
+	private void deleteCourseAndReviews(AppDao appDao) {
+
+		int id1 = 10;
+		System.out.println("deleting course with id:" + id1);
+		appDao.deleteCourseById(id1);
+		System.out.println("Done!");
 	}
 
 	private void retrieveCourseAndReviews(AppDao appDao) {
