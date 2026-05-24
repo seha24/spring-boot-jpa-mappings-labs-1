@@ -27,12 +27,11 @@ public class JpaMappingsLabs1Application {
 		//createInstructor(appDao); //findInstructor(appDao); //deleteInstructor(appDao); //findInstructorDetail(appDao); //deleteInstructorDetail(appDao); //createInstructorWithCourses(appDao);
 		//findInstructorWithCourses(appDao); //findCourseForInstructor(appDao); //findInstructorWithCourseJoinFetch(appDao); //updateInstructor(appDao); //updateCourse(appDao); //deleteInstructor(appDao); //deleteCourse(appDao);
 
+		//createCourseAndReviews(appDao); //retrieveCourseAndReviews(appDao); //deleteCourseAndReviews(appDao);
 
-		//createCourseAndReviews(appDao);
 
-		//retrieveCourseAndReviews(appDao);
 
-		deleteCourseAndReviews(appDao);
+
 
 		};
 	}
