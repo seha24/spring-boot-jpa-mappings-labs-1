@@ -20,21 +20,34 @@ public class JpaMappingsLabs1Application {
 	public CommandLineRunner commandLineRunner(AppDao appDao) {
 
 		return runner -> {
-
+			//---1
 			//createInstructor(appDao); //findInstructor(appDao); //deleteInstructor(appDao); //findInstructorDetail(appDao); //deleteInstructorDetail(appDao); //createInstructorWithCourses(appDao);
 			//findInstructorWithCourses(appDao); //findCourseForInstructor(appDao); //findInstructorWithCourseJoinFetch(appDao); //updateInstructor(appDao); //updateCourse(appDao); //deleteInstructor(appDao); //deleteCourse(appDao);
 
+			//---2
 			//createCourseAndReviews(appDao); //retrieveCourseAndReviews(appDao); //deleteCourseAndReviews(appDao);
 
+			//---3
 			//createCourseAndStudents(appDao);
-
 			//findCourseAndStudents(appDao);
-
 			//findStudentAndCourses(appDao);
+			//addMoreCoursesForStudents(appDao);
 
-			addMoreCoursesForStudents(appDao);
+
+			//deleteCourse(appDao);
+			deleteStudent(appDao);
 
 		};
+	}
+
+	private void deleteStudent(AppDao appDao) {
+		int id1 = 1;
+		System.out.println("deleting student by id:" + id1);
+
+		appDao.deleteStudentById(id1);
+
+		System.out.println("student with id: " + id1 + ", is deleted.");
+
 	}
 
 	private void addMoreCoursesForStudents(AppDao appDao) {
