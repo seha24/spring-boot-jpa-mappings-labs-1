@@ -180,5 +180,11 @@ public class AppDaoImpl implements AppDao{
         //execute and return
         return query.getSingleResult();
     }
+
+    @Override
+    @Transactional
+    public void update(Student student) {
+        entityManager.merge(student);
+    }
 }
 

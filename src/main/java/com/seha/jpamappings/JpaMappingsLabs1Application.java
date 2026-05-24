@@ -30,9 +30,26 @@ public class JpaMappingsLabs1Application {
 
 			//findCourseAndStudents(appDao);
 
-			findStudentAndCourses(appDao);
+			//findStudentAndCourses(appDao);
+
+			addMoreCoursesForStudents(appDao);
 
 		};
+	}
+
+	private void addMoreCoursesForStudents(AppDao appDao) {
+
+		int id1 = 2;
+		Student student1 = appDao.findStudentAndCoursesByStudentId(id1);
+
+		//add more courses to the student
+		student1.addCourse(new Course("python the complete guide"));
+		student1.addCourse(new Course("qt6 - advanced"));
+
+		System.out.println("updating student..." + "\n\t" + student1 + "\n\t" + student1.getCourses());
+
+		appDao.update(student1);
+		System.out.println("Done!");
 	}
 
 	private void findStudentAndCourses(AppDao appDao) {
