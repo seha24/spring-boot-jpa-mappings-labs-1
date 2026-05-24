@@ -3,6 +3,7 @@ package com.seha.jpamappings.dao;
 import com.seha.jpamappings.entity.Course;
 import com.seha.jpamappings.entity.Instructor;
 import com.seha.jpamappings.entity.InstructorDetail;
+import com.seha.jpamappings.entity.Student;
 import jakarta.persistence.EntityManager;
 import jakarta.persistence.TypedQuery;
 import org.springframework.stereotype.Repository;
@@ -141,6 +142,38 @@ public class AppDaoImpl implements AppDao{
                         "JOIN FETCH c.reviews " +
                         "WHERE c.id = :data"
                 , Course.class);
+
+        query.setParameter("data", id);
+
+        //execute and return
+        return query.getSingleResult();
+    }
+
+
+    @Override
+    public Course findCourseAndStudentsByCourseId(int id) {
+
+        //create query
+        TypedQuery<Course> query = entityManager.createQuery(
+                "SELECT c FROM Course c " +
+                        "JOIN FETCH c.students " +
+                        "WHERE c.id = :data"
+                , Course.class);
+
+        query.setParameter("data", id);
+
+        //execute and return
+        return query.getSingleResult();
+    }
+
+    @Override
+    public Student findStudentAndCoursesByStudentId(int id) {
+        //create query
+        TypedQuery<Student> query = entityManager.createQuery(
+                "SELECT s FROM Student s " +
+                        "JOIN FETCH s.courses " +
+                        "WHERE s.id = :data"
+                , Student.class);
 
         query.setParameter("data", id);
 

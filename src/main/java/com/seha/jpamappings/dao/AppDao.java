@@ -3,6 +3,7 @@ package com.seha.jpamappings.dao;
 import com.seha.jpamappings.entity.Course;
 import com.seha.jpamappings.entity.Instructor;
 import com.seha.jpamappings.entity.InstructorDetail;
+import com.seha.jpamappings.entity.Student;
 
 import java.util.List;
 
@@ -27,5 +28,9 @@ public interface AppDao {
     void deleteInstructorDetailById(int id);
     void deleteInstructorById(int id);
     void deleteCourseById(int id);
+
+    Course findCourseAndStudentsByCourseId(int id);
+    Student findStudentAndCoursesByStudentId(int id);
+
 
 }

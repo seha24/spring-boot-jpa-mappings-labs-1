@@ -21,14 +21,37 @@ public class JpaMappingsLabs1Application {
 
 		return runner -> {
 
-		//createInstructor(appDao); //findInstructor(appDao); //deleteInstructor(appDao); //findInstructorDetail(appDao); //deleteInstructorDetail(appDao); //createInstructorWithCourses(appDao);
-		//findInstructorWithCourses(appDao); //findCourseForInstructor(appDao); //findInstructorWithCourseJoinFetch(appDao); //updateInstructor(appDao); //updateCourse(appDao); //deleteInstructor(appDao); //deleteCourse(appDao);
+			//createInstructor(appDao); //findInstructor(appDao); //deleteInstructor(appDao); //findInstructorDetail(appDao); //deleteInstructorDetail(appDao); //createInstructorWithCourses(appDao);
+			//findInstructorWithCourses(appDao); //findCourseForInstructor(appDao); //findInstructorWithCourseJoinFetch(appDao); //updateInstructor(appDao); //updateCourse(appDao); //deleteInstructor(appDao); //deleteCourse(appDao);
 
-		//createCourseAndReviews(appDao); //retrieveCourseAndReviews(appDao); //deleteCourseAndReviews(appDao);
+			//createCourseAndReviews(appDao); //retrieveCourseAndReviews(appDao); //deleteCourseAndReviews(appDao);
 
-		createCourseAndStudents(appDao);
+			//createCourseAndStudents(appDao);
+
+			//findCourseAndStudents(appDao);
+
+			findStudentAndCourses(appDao);
 
 		};
+	}
+
+	private void findStudentAndCourses(AppDao appDao) {
+
+		int id1 = 2;
+		var Student1 = appDao.findStudentAndCoursesByStudentId(id1);
+
+		System.out.println("retrieved student:\n\t" + Student1 + "\n\t" + Student1.getCourses());
+		System.out.println("Done!");
+
+	}
+
+	private void findCourseAndStudents(AppDao appDao) {
+
+		int id1 = 10;
+		var course1 = appDao.findCourseAndStudentsByCourseId(id1);
+
+		System.out.println("retrieved course:\n\t" + course1 + "\n\t" + course1.getStudents());
+		System.out.println("Done!");
 	}
 
 	private void createCourseAndStudents(AppDao appDao) {
