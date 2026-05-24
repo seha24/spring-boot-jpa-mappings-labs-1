@@ -1,10 +1,7 @@
 package com.seha.jpamappings;
 
 import com.seha.jpamappings.dao.AppDao;
-import com.seha.jpamappings.entity.Course;
-import com.seha.jpamappings.entity.Instructor;
-import com.seha.jpamappings.entity.InstructorDetail;
-import com.seha.jpamappings.entity.Review;
+import com.seha.jpamappings.entity.*;
 import org.springframework.boot.CommandLineRunner;
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
@@ -29,11 +26,31 @@ public class JpaMappingsLabs1Application {
 
 		//createCourseAndReviews(appDao); //retrieveCourseAndReviews(appDao); //deleteCourseAndReviews(appDao);
 
-
-
-
+		createCourseAndStudents(appDao);
 
 		};
+	}
+
+	private void createCourseAndStudents(AppDao appDao) {
+
+		//create course
+		Course course1 = new Course("java bootcamp");
+
+		//create students
+		Student student1 = new Student("Edward","Newgate","newgate@seha.com");
+		Student student2 = new Student("Marshall","Teach","teach@seha.com");
+
+		//add students to the course
+		course1.addStudent(student1);
+		course1.addStudent(student2);
+
+		//save course and associated students
+		System.out.println("course details:\n\t" + course1 + "\n\t" + course1.getStudents());
+
+		System.out.println("saving the course...");
+		appDao.save(course1);
+
+		System.out.println("Done!");
 	}
 
 	private void deleteCourseAndReviews(AppDao appDao) {
